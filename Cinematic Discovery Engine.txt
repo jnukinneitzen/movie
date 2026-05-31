@@ -1,0 +1,15 @@
+Cinematic Discovery Engine
+
+An end-to-end machine learning recommendation system deployed as a highly interactive web application. This engine uses Natural Language Processing (NLP) to understand movie plots and a custom mathematical ranking formula to recommend the best possible films.
+
+# System Architecture
+This project implements a **Two-Stage Filtering Pipeline:
+1. **Semantic Matching:** Uses a `TfidfVectorizer` to analyze the textual similarities between movie overviews, taglines, and genres, extracting a candidate pool of the 30 closest textual matches.
+2. **Quality Control:** Filters and re-ranks the candidate pool using a Bayesian weighted rating formula (inspired by IMDb's Top 250 logic) balancing a movie's average score against its total vote count to prevent obscure, poorly-rated movies from being recommended.
+
+#Tech Stack
+*Data Processing & ML:** Python, Pandas, Scikit-Learn, NLTK
+*Application Framework:** Streamlit
+*External Integrations:** TMDB REST API (for dynamic image fetching)
+*Deployment:** Pickled binary assets for optimized local memory retrieval
+
